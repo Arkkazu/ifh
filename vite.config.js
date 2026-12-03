@@ -3,6 +3,103 @@ import tailwindcss from "@tailwindcss/vite";
 import fg from "fast-glob";
 import path from "node:path";
 
+function wordpressTemplateReload() {
+  return {
+    name: "ifh-wordpress-template-reload",
+    hotUpdate({ file }) {
+      // PHPとCSSの更新通知はCSS生成後の一度だけにする。
+      if (file.endsWith(".php") || file.endsWith(".css")) return [];
+    },
+    configureServer(server) {
+      const boot = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      let revision = 0;
+      let generation = 0;
+      let pending = false;
+      let timer;
+      let queue = Promise.resolve();
+
+      server.middlewares.use((req, res, next) => {
+        const pathname = req.url?.split("?")[0];
+        if (pathname !== "/__ifh_live/revision" && pathname !== "/__ifh_live/client.js") return next();
+        res.setHeader("Cache-Control", "no-store");
+        if (pathname === "/__ifh_live/revision") {
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ revision: `${boot}:${revision}`, ready: !pending }));
+          return;
+        }
+        res.setHeader("Content-Type", "text/javascript");
+        res.end(`function releaseFallbackStyle() {
+  const fallback = document.querySelector('[data-ifh-dev-fallback]');
+  if (!fallback) return true;
+  const liveStyle = document.querySelector('style[data-vite-dev-id$="/src/style.css"]');
+  if (!liveStyle?.sheet?.cssRules.length) return false;
+  fallback.remove();
+  return true;
+}
+const fallbackObserver = new MutationObserver(() => {
+  if (releaseFallbackStyle()) fallbackObserver.disconnect();
+});
+if (!releaseFallbackStyle()) {
+  fallbackObserver.observe(document.head, { childList: true, subtree: true, characterData: true });
+}
+let seen;
+let checking = false;
+async function check() {
+  if (checking) return;
+  checking = true;
+  try {
+    const response = await fetch('/__ifh_live/revision', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return;
+    const state = await response.json();
+    if (!state.ready) return;
+    if (seen !== undefined && seen !== state.revision) location.reload();
+    seen = state.revision;
+  } catch {} finally { checking = false; }
+}
+check();
+setInterval(check, 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+`);
+      });
+
+      const reload = (file) => {
+        const sourceRoot = path.resolve(server.config.root, "src") + path.sep;
+        const isSourceCss = file.endsWith(".css") && path.resolve(file).startsWith(sourceRoot);
+        if (!file.endsWith(".php") && !isSourceCss) return;
+        pending = true;
+        const current = ++generation;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          queue = queue.then(async () => {
+            if (current !== generation) return;
+            // PHP内の新しいTailwindクラスを生成してから更新を通知する。
+            const graph = server.environments.client.moduleGraph;
+            for (const module of graph.idToModuleMap.values()) {
+              if (module.type === "css" && module.file?.startsWith(sourceRoot)) {
+                graph.invalidateModule(module);
+              }
+            }
+            // 同じCSSの通常版・?direct版・依存CSSを並行変換すると、
+            // Tailwindの依存解決が互いを待つため、共通エントリから一度だけ生成する。
+            await server.transformRequest("/src/style.css");
+            if (current !== generation) return;
+            revision += 1;
+            pending = false;
+            server.ws.send({ type: "full-reload", path: "*" });
+          }).catch((error) => {
+            if (current === generation) pending = false;
+            server.config.logger.error(`WordPress live reload: ${error.message}`);
+          });
+        }, 200);
+      };
+      server.watcher.on("change", reload);
+      server.watcher.on("add", reload);
+      server.watcher.on("unlink", reload);
+      server.httpServer?.once("close", () => clearTimeout(timer));
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   /* ─── ワイルドカードでエントリ収集 ─── */
   const patterns = ["./src/js/archive-*.js", "./src/js/single-*.js", "./src/js/page-*.js", "./src/js/front-*.js"];
@@ -18,14 +115,14 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: mode === "development" ? "/" : "/wp-content/themes/ifh_theme/dist/",
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), wordpressTemplateReload()],
     server: {
       host: wordpressProxyTarget ? "0.0.0.0" : "localhost",
       port: 5173,
       strictPort: true,
       cors: true,
       allowedHosts: hmrHost ? [hmrHost] : undefined,
-      origin: hmrHost ? `http://${hmrHost}` : undefined,
+      origin: hmrHost ? `https://${hmrHost}` : undefined,
       watch: {
         usePolling,
         interval: usePolling ? Number(process.env.CHOKIDAR_INTERVAL || 1000) : undefined,
@@ -34,8 +131,9 @@ export default defineConfig(({ mode }) => {
       hmr: hmrHost
         ? {
             host: hmrHost,
-            clientPort: Number(process.env.VITE_HMR_CLIENT_PORT || 80),
-            protocol: "ws",
+            clientPort: Number(process.env.VITE_HMR_CLIENT_PORT || 443),
+            protocol: "wss",
+            path: "/__vite_hmr",
           }
         : undefined,
       proxy: wordpressProxyTarget
