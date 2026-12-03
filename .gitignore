@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Project records live in the K8 canonical MyBrain (C:/CentralBrain/projects/ifh_theme/MyBrain); the work-tree copy is legacy.
+/MyBrain/
