@@ -41,3 +41,39 @@ function theme_img_src_wh(string $rel_path): array
   return array($src, $wh);
 }
 //// end テーマ内の相対パスから width/height 属性文字列を生成
+/**
+ * トップ専用。アップロード内の既存WebP、または生成済みのWebPを返す。
+ * 元画像は保持する。WebPが未配備の画像は呼び出し側で代替表示する。
+ */
+function ifh_front_webp_url(string $url): string
+{
+  $path = wp_parse_url($url, PHP_URL_PATH);
+  if (!is_string($path)) {
+    return '';
+  }
+
+  $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+  if (!in_array($extension, ['webp', 'jpg', 'jpeg', 'png'], true)) {
+    return '';
+  }
+
+  $uploads = wp_get_upload_dir();
+  $base_path = wp_parse_url($uploads['baseurl'], PHP_URL_PATH);
+  if (!is_string($base_path) || !str_starts_with($path, rtrim($base_path, '/') . '/')) {
+    return $extension === 'webp' ? $url : '';
+  }
+
+  if (wp_parse_url($url, PHP_URL_HOST) !== wp_parse_url($uploads['baseurl'], PHP_URL_HOST)) {
+    return $extension === 'webp' ? $url : '';
+  }
+
+  $relative = substr($path, strlen(rtrim($base_path, '/')) + 1);
+  $suffix = $extension === 'webp' ? '' : '.webp';
+  $file = realpath(trailingslashit($uploads['basedir']) . rawurldecode($relative) . $suffix);
+  $root = realpath($uploads['basedir']);
+  if ($file === false || $root === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR) || !is_readable($file)) {
+    return '';
+  }
+
+  return trailingslashit($uploads['baseurl']) . $relative . $suffix;
+}

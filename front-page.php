@@ -3,13 +3,15 @@
 get_header();
 ?>
 
-<body <?php body_class('relative h-full flex flex-col overflow-hidden'); ?>>
+<body <?php body_class('ifh-front-page relative h-full flex flex-col overflow-hidden'); ?>>
+  <?php wp_body_open(); ?>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   <?php get_template_part('inc', 'header'); ?>
 
-  <div class="js-scroll-container mt-60 pc:mt-90 flex-1 overflow-x-hidden flex flex-col justify-between max-pc:pb-[calc(100vw_*_(250_/_1563))]">
-    <main class="pb-80 pc:pb-160">
+  <div data-page-scroll-container class="ifh-front-page__scroll js-scroll-container overflow-x-hidden flex flex-col justify-between max-pc:pb-[calc(100vw_*_(250_/_1563))]">
+    <main id="main-content" class="pb-80 pc:pb-160">
 
-      <div class="splide splide-home-kv h-[calc(100dvh-60rem)] pc:h-[calc(100dvh-90rem)] overflow-hidden">
+      <div data-home-hero aria-label="メインビジュアル" class="splide splide-home-kv h-[calc(100dvh-60rem)] pc:h-[calc(100dvh-90rem)] overflow-hidden">
         <div class="splide__track h-full">
           <ul class="splide__list">
 
@@ -95,46 +97,46 @@ get_header();
 
       <div class="mt-80 pc:mt-160">
         <div class="grid grid-cols-3 gap-2 max-w-796 px-20 mx-auto">
-          <!-- <a href="/hair/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(255,0,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Hair'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/hair/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Hair'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/hair/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Hair</span>
             <img src="/wp-content/themes/ifh_theme/assets/media/images/home/9link_hair_02.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/nail/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,255,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Nail'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/nail/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Nail'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/nail/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Nail</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_nail.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/eye/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(252,238,33,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Eye'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/eye/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Eye'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/eye/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Eye</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_eye.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/inkmake-lp/" target="_blank" rel="noopener noreferrer" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,255,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['INK_MAKE'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/inkmake-lp/" target="_blank" rel="noopener noreferrer" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['INK_MAKE'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/inkmake-lp/" target="_blank" rel="noopener noreferrer" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">INK MAKE</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/top_inkmake.webp" alt="" width="500" height="500">
           </a>
-          <!-- <a href="/recruit/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,255,0,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Recruit'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/recruit/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Recruit'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/recruit/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Recruit</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_recruit.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/staff/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(255,0,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Staff'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/staff/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Staff'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/staff/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Staff</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_staff.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/salonlist/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(252,238,33,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Salon'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/salonlist/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Salon'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/salonlist/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Salon</span>
             <img src="/wp-content/themes/ifh_theme/assets/media/images/home/9link_salonlist_02.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/youtube/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(255,0,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['YouTube'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/youtube/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['YouTube'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/youtube/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">YouTube</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_youtube.webp" alt="" width="509" height="509">
           </a>
-          <!-- <a href="/products/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,255,255,0.3)] before:z-1 before:transition-colors before:duration-500 after:content-['Products'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0"> -->
-          <a href="/products/" class="relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 after:content-['Products'] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:font-josefin after:text-13 after:pc:text-28 after:font-normal after:text-white after:whitespace-nowrap after:z-2 after:duration-500 hover:before:bg-transparent hover:after:opacity-0">
+          <a href="/products/" class="group relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:bg-[rgba(0,0,0,0.5)] before:z-1 before:transition-colors before:duration-500 hoverable:hover:before:bg-transparent">
+            <span class="absolute inset-0 z-2 grid place-items-center text-center font-josefin text-13 pc:text-28 font-normal text-white transition-opacity duration-500 hoverable:group-hover:opacity-0">Products</span>
             <img src="/wp-content/themes/ifh_theme/media/images/home/link_products.webp" alt="" width="509" height="509">
           </a>
         </div><!-- /.p-home-anchor-link -->
       </div>
 
-      <div class="mt-80 pc:mt-160 fade">
+      <section class="mt-80 pc:mt-160 fade">
         <div class="px-20 mx-auto max-w-1240">
 
           <div class="flex justify-center">
@@ -153,9 +155,9 @@ get_header();
           </a>
 
         </div>
-      </div>
+      </section>
 
-      <div class="mt-80 pc:mt-160 fade">
+      <section class="mt-80 pc:mt-160 fade">
         <div class="px-20 mx-auto max-w-1240">
 
           <div class="flex justify-center">
@@ -183,20 +185,13 @@ get_header();
                         </div>
                       </div>
                       <div class="mt-10 aspect-[16/9] overflow-hidden relative">
-                        <?php if (has_post_thumbnail()) : ?>
-                          <!--投稿にアイキャッチがある場合-->
-                          <?php
-                          the_post_thumbnail('full', [
-                            'class' => 'w-full h-full object-cover',
-                            'alt'   => get_the_title(),
-                            'loading' => 'lazy',
-                            'decoding' => 'async',
-                          ]);
-                          ?>
-                        <?php else : ?>
-                          <!--投稿にアイキャッチ画像がないときの代替画像を読み込む-->
-                          <img src="/wp-content/themes/ifh_theme/assets/media/images/lower/nowprinting.webp" alt="no image" width="1971" height="1972">
-                        <?php endif; ?>
+                        <?php
+                        $thumbnail = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
+                        $thumbnail_url = ifh_front_webp_url($thumbnail[0] ?? '');
+                        ?>
+                        <img class="w-full h-full object-cover"
+                          src="<?php echo esc_url($thumbnail_url ?: get_theme_file_uri('assets/media/images/lower/nowprinting.webp')); ?>"
+                          alt="" loading="lazy" decoding="async">
                         <div class="absolute inset-0 duration-500 z-1 group-hover:bg-[#3333334d]"></div>
                       </div>
 
@@ -219,7 +214,7 @@ get_header();
 
           <div class="mt-40 more_btn_area">
             <a href="/information/">
-              <p><span>View More</span></p>
+              <p><span>お知らせ一覧</span></p>
               <div class="more-arrow-cont">
                 <span class="more-arrow"></span>
                 <span class="more-circle"></span>
@@ -228,9 +223,9 @@ get_header();
           </div>
 
         </div>
-      </div>
+      </section>
 
-      <div class="mt-80 pc:mt-160 fade">
+      <section class="mt-80 pc:mt-160 fade">
         <div class="px-20 mx-auto max-w-1240">
 
           <div class="flex justify-center">
@@ -256,19 +251,25 @@ get_header();
           ?>
 
             <div class="mt-40 pc:mt-80">
-              <div class="splide home-collection-splide" role="region" aria-label="コレクションスライダー">
+              <div data-home-collection class="splide home-collection-splide" role="region" aria-label="コレクションスライダー">
                 <div class="splide__track">
                   <ul class="splide__list">
                     <?php while ($wp_query->have_posts()) :
                       $wp_query->the_post();
                       if (have_rows('collection__repeat')) :
                         while (have_rows('collection__repeat')) : the_row();
-                          $collection__img = get_sub_field('collection__img'); ?><li class="splide__slide">
+                          $collection__img = get_sub_field('collection__img');
+                          $collection_url = ifh_front_webp_url($collection__img['url'] ?? '');
+                          if ($collection_url === '') {
+                            continue;
+                          }
+                          ?>
+                          <li class="splide__slide">
                             <a class="block aspect-[3/4]" href="<?php the_permalink(); ?>">
                               <img
                                 class="w-full h-full object-cover"
-                                src="<?php echo esc_url($collection__img['url']); ?>"
-                                alt="<?php echo esc_attr($collection__img['alt']); ?>"
+                                src="<?php echo esc_url($collection_url); ?>"
+                                alt="<?php echo esc_attr((($collection__img['alt'] ?? '') ?: (get_the_title() ?: 'コレクション詳細'))); ?>"
                                 width="<?php echo esc_attr($collection__img['width']); ?>"
                                 height="<?php echo esc_attr($collection__img['height']); ?>"
                                 loading="lazy"
@@ -287,9 +288,9 @@ get_header();
           <?php wp_reset_postdata(); ?>
 
         </div>
-      </div>
+      </section>
 
-      <div class="mt-80 pc:mt-160 fade">
+      <section class="mt-80 pc:mt-160 fade">
         <div class="px-20 mx-auto max-w-1240">
 
           <div class="flex justify-center">
@@ -532,7 +533,7 @@ get_header();
           </p>
 
         </div>
-      </div>
+      </section>
 
       <?php get_template_part('inc', 'page-top'); ?>
     </main>

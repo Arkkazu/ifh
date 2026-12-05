@@ -1,7 +1,6 @@
-<div class="js-sp-menu fixed invisible opacity-0 z-800 bg-black w-full h-[calc(100dvh_-_60px)] duration-500 left-0 top-60">
-  <!-- <div class="js-sp-menu fixed z-200 bg-black w-full h-[calc(100dvh_-_60px)] duration-500 left-0 top-60"> -->
+<div id="site-mobile-menu" data-site-menu inert hidden class="site-mobile-menu fixed z-800 bg-black w-full left-0">
   <div class="overflow-y-auto h-full px-24 pb-56">
-    <nav>
+    <nav class="site-mobile-menu__nav" aria-label="サイトナビゲーション">
       <ul>
         <li class="border-b border-white">
           <a class="block p-16" href="/hair/">

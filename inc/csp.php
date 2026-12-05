@@ -95,6 +95,11 @@ add_action('send_headers', function () {
 		'include_subdomains' => false,
 	];
 
+	// トップの埋め込み制限と安全なベースURLを強制する。
+	if (is_front_page()) {
+		header("Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'");
+		header('X-Frame-Options: SAMEORIGIN');
+	}
 	header('Content-Security-Policy-Report-Only: ' . $policy);
 	header('Report-To: ' . wp_json_encode($reportTo, JSON_UNESCAPED_SLASHES));
 }, 0);

@@ -263,6 +263,10 @@
   }
 
   // 最終防波堤（空のまま出力されないようにする）
+  if (is_front_page()) {
+    $og_img = ifh_front_webp_url($og_img) ?: get_theme_file_uri('media/images/home/top_Ifh_pc.webp');
+  }
+
   if (!$og_img) {
     $og_img = home_url('/wp-content/uploads/default-ogp.jpg');
   }

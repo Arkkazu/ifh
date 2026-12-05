@@ -1,51 +1,62 @@
-import { html, body, header } from "./domRefs.js";
-import { getScrollbarWidth } from "./domShared.js";
+import { html, body } from "./domRefs.js";
 
-//// ページのロードが完了した時にis-loadedを付与
-window.addEventListener("load", function () {
+window.addEventListener("load", () => {
   html.classList.add("is-loaded");
 });
-//// ページのロードが完了した時にis-loadedを付与 end
 
-////.js-burgerをクリックで#sp_menuを開閉
+const menuToggle = document.querySelector("[data-site-menu-toggle]");
+const menu = document.querySelector("[data-site-menu]");
+if (menuToggle && menu) {
+  const siteHeader = menuToggle.closest("[data-site-header]");
 
-const burger = document.querySelector(".js-burger");
-if (burger) {
-  burger.addEventListener("click", function () {
-    // クリック前の状態でスクロールバーの有無を取得
-    // const hasVerticalScrollbar = window.innerWidth - html.clientWidth;
+  const setMenuOpen = (open, restoreFocus = false) => {
+    if (open) {
+      menu.style.setProperty("--site-header-height", siteHeader.offsetHeight + "px");
+    }
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+    menu.inert = !open;
+    body.classList.toggle("is-sp-menu-opened", open);
 
-    if (!body.classList.contains("is-sp-menu-opened")) {
-      body.classList.add("is-sp-menu-opened");
+    if (open) {
+      menu.querySelector("a")?.focus();
+    } else if (restoreFocus) {
+      menuToggle.focus();
+    }
+  };
 
-      // if (hasVerticalScrollbar != 0) {
-      //   html.style.marginRight = `${getScrollbarWidth()}px`;
-      //   header.style.right = `${getScrollbarWidth()}px`;
-      // }
-    } else {
-      body.classList.remove("is-sp-menu-opened");
-      // html.style.marginRight = "";
-      // header.style.right = "";
+  menuToggle.addEventListener("click", () => setMenuOpen(menu.hidden, true));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      event.preventDefault();
+      setMenuOpen(false, true);
     }
   });
-} else {
-  console.error(".js-burger が見つかりません");
-}
-////end .js-burgerをクリックで#sp_menuを開閉
-
-//// ページトップへスクロール
-const pagetopLink = document.querySelector("#pagetop a");
-if (pagetopLink) {
-  pagetopLink.addEventListener("click", function (e) {
-    e.preventDefault();
-
-    document.querySelector(".js-scroll-container")?.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+  document.addEventListener("focusin", (event) => {
+    if (!menu.hidden && event.target !== menuToggle && !menu.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (!menu.hidden) {
+      if (menuToggle.getClientRects().length === 0) {
+        setMenuOpen(false);
+      } else {
+        menu.style.setProperty("--site-header-height", siteHeader.offsetHeight + "px");
+      }
+    }
   });
 }
-//// end ページトップへスクロール
+
+const pagetopLink = document.querySelector("[data-page-top], #pagetop a");
+if (pagetopLink) {
+  pagetopLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    const scrollContainer = document.querySelector("[data-page-scroll-container], .js-scroll-container");
+    (scrollContainer ?? window).scrollTo({ top: 0, behavior });
+  });
+}
 
 // 内部スクロール領域のバーを採用固定ボタンで覆わないようにする。
 const recruitBanner = document.querySelector("[data-recruit-banner]");

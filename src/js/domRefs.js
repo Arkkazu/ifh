@@ -1,5 +1,5 @@
 export const html = document.documentElement;
 export const body = document.body;
-export const header = document.querySelector("header");
+export const header = document.querySelector("[data-site-header], header");
 export const footer = document.querySelector("footer");
-export const spMenu = document.querySelector(".js-sp-menu");
+export const spMenu = document.querySelector("[data-site-menu]");

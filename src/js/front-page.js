@@ -31,22 +31,23 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // FV
-  const kvEl = document.querySelector(".splide-home-kv");
+  const kvEl = document.querySelector("[data-home-hero]");
   if (kvEl) {
     mountSplideOnNextFrame(kvEl, {
       type: "fade",
+      i18n: { prev: "前のスライド", next: "次のスライド" },
       rewind: true,
       speed: 2000,
       autoplay: true,
       interval: 6000,
       pauseOnHover: false,
-      arrows: false,
+      arrows: true,
       pagination: false,
     });
   }
 
   // コレクション
-  const collectionEl = document.querySelector(".home-collection-splide");
+  const collectionEl = document.querySelector("[data-home-collection]");
   if (collectionEl) {
     mountSplideWhenVisible(collectionEl, {
       type: "loop",
