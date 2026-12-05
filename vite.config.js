@@ -120,7 +120,7 @@ export default defineConfig(({ mode }) => {
       host: wordpressProxyTarget ? "0.0.0.0" : "localhost",
       port: 5173,
       strictPort: true,
-      cors: true,
+      cors: wordpressProxyTarget ? false : { origin: ["http://localhost", "http://127.0.0.1"] },
       allowedHosts: hmrHost ? [hmrHost] : undefined,
       origin: hmrHost ? `https://${hmrHost}` : undefined,
       watch: {

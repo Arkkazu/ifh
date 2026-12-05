@@ -95,14 +95,81 @@ add_action('send_headers', function () {
 		'include_subdomains' => false,
 	];
 
-	// トップの埋め込み制限と安全なベースURLを強制する。
 	if (is_front_page()) {
-		header("Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'");
+		$asset_origin = static function (string $url): string {
+			$parts = wp_parse_url($url);
+			if (empty($parts['host']) || !in_array($parts['scheme'] ?? '', ['https', 'http'], true)) {
+				return '';
+			}
+			return $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+		};
+		$theme_origin = $asset_origin(get_template_directory_uri());
+		$uploads_origin = $asset_origin(wp_get_upload_dir()['baseurl']);
+		$dev_sources = [];
+		$host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+		if (in_array($host, ['ifh.localhost', 'ifh.test'], true) && ($_SERVER['HTTP_X_IFH_VITE'] ?? '') === '1') {
+			$dev_sources[] = 'wss://' . $host;
+		} elseif (in_array($host, ['localhost', '127.0.0.1'], true)) {
+			$dev_sources = ['http://localhost:5173', 'ws://localhost:5173'];
+		}
+
+		$policy = "default-src 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; ";
+		$policy .= "script-src 'self' 'nonce-{$nonce}'" . $join(array_merge([$theme_origin, $dev_sources[0] ?? ''], $google_script)) . "; script-src-attr 'none'; ";
+		$policy .= "style-src 'self' 'nonce-{$nonce}'" . $join(array_merge([$theme_origin], $fonts)) . "; style-src-attr 'none'; ";
+		$policy .= "img-src 'self' data:" . $join(array_merge([$theme_origin, $uploads_origin], $google_img)) . "; ";
+		$policy .= "font-src 'self' data:" . $join(array_merge([$theme_origin], $fonts)) . "; ";
+		$policy .= "connect-src 'self'" . $join(array_merge($dev_sources, $google_connect)) . "; ";
+		$policy .= "media-src 'self'" . $join([$theme_origin, $uploads_origin]) . "; ";
+		$policy .= "frame-src 'none'; manifest-src 'self'; worker-src 'none'; ";
+		header('Content-Security-Policy: ' . $policy . 'report-uri /csp-report-endpoint; report-to csp-endpoint');
 		header('X-Frame-Options: SAMEORIGIN');
+	} else {
+		header('Content-Security-Policy-Report-Only: ' . $policy);
 	}
-	header('Content-Security-Policy-Report-Only: ' . $policy);
 	header('Report-To: ' . wp_json_encode($reportTo, JSON_UNESCAPED_SLASHES));
 }, 0);
+
+// WordPressのスタイル出力には、nonce属性を付けるフィルターを通らないものがある。
+add_action('wp', static function () {
+	$nonce = $GLOBALS['csp_nonce'] ?? '';
+	if (!is_front_page() || $nonce === '') {
+		return;
+	}
+
+	foreach (['wp_print_styles', 'wp_custom_css_cb'] as $callback) {
+		$priority = has_action('wp_head', $callback);
+		if ($priority === false) {
+			continue;
+		}
+		remove_action('wp_head', $callback, $priority);
+		add_action('wp_head', static function () use ($callback, $nonce) {
+			ob_start();
+			$callback();
+			$styles = new WP_HTML_Tag_Processor(ob_get_clean());
+			while ($styles->next_tag('style')) {
+				$styles->set_attribute('nonce', $nonce);
+			}
+			echo $styles->get_updated_html();
+		}, $priority);
+	}
+
+	// Viteは開発時に挿入するstyle要素に、このmeta要素のnonceを使う。
+	add_action('wp_head', static function () use ($nonce) {
+		printf('<meta property="csp-nonce" nonce="%s">' . "\n", esc_attr($nonce));
+	}, 0);
+});
+
+// 配布版のトップCSSは通常のstylesheetとして読み込み、イベント属性を使わない。
+add_filter('style_loader_tag', static function ($html, $handle, $href, $media) {
+	if ($handle !== 'theme-style' || !is_front_page()) {
+		return $html;
+	}
+	return sprintf(
+		'<link rel="stylesheet" id="theme-style-css" href="%s" media="%s">' . "\n",
+		esc_url($href),
+		esc_attr($media ?: 'all')
+	);
+}, 20, 4);
 
 
 /**
