@@ -105,16 +105,18 @@ add_action('send_headers', function () {
 		};
 		$theme_origin = $asset_origin(get_template_directory_uri());
 		$uploads_origin = $asset_origin(wp_get_upload_dir()['baseurl']);
+		$dev_script_origin = '';
 		$dev_sources = [];
 		$host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
 		if (in_array($host, ['ifh.localhost', 'ifh.test'], true) && ($_SERVER['HTTP_X_IFH_VITE'] ?? '') === '1') {
 			$dev_sources[] = 'wss://' . $host;
 		} elseif (in_array($host, ['localhost', '127.0.0.1'], true)) {
-			$dev_sources = ['http://localhost:5173', 'ws://localhost:5173'];
+			$dev_script_origin = 'http://localhost:5173';
+			$dev_sources = [$dev_script_origin, 'ws://localhost:5173'];
 		}
 
 		$policy = "default-src 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; ";
-		$policy .= "script-src 'self' 'nonce-{$nonce}'" . $join(array_merge([$theme_origin, $dev_sources[0] ?? ''], $google_script)) . "; script-src-attr 'none'; ";
+		$policy .= "script-src 'self' 'nonce-{$nonce}'" . $join(array_merge([$theme_origin, $dev_script_origin], $google_script)) . "; script-src-attr 'none'; ";
 		$policy .= "style-src 'self' 'nonce-{$nonce}'" . $join(array_merge([$theme_origin], $fonts)) . "; style-src-attr 'none'; ";
 		$policy .= "img-src 'self' data:" . $join(array_merge([$theme_origin, $uploads_origin], $google_img)) . "; ";
 		$policy .= "font-src 'self' data:" . $join(array_merge([$theme_origin], $fonts)) . "; ";
@@ -153,9 +155,27 @@ add_action('wp', static function () {
 		}, $priority);
 	}
 
+	// WordPressがフッターからheadに移した登録済みのCSSにもnonceを引き継ぐ。
+	add_filter('wp_template_enhancement_output_buffer', static function ($html) use ($nonce) {
+		$ids = array_map(static fn($handle) => $handle . '-inline-css', wp_styles()->done);
+		$head = new WP_HTML_Tag_Processor($html);
+		if (!$head->next_tag('head')) {
+			return $html;
+		}
+		while ($head->next_tag(['tag_closers' => 'visit'])) {
+			if ($head->get_tag() === 'HEAD' && $head->is_tag_closer()) {
+				break;
+			}
+			if ($head->get_tag() === 'STYLE' && in_array($head->get_attribute('id'), $ids, true)) {
+				$head->set_attribute('nonce', $nonce);
+			}
+		}
+		return $head->get_updated_html();
+	}, PHP_INT_MAX);
+
 	// Viteは開発時に挿入するstyle要素に、このmeta要素のnonceを使う。
 	add_action('wp_head', static function () use ($nonce) {
-		printf('<meta property="csp-nonce" nonce="%s">' . "\n", esc_attr($nonce));
+		printf('<meta property="csp-nonce" content="" nonce="%s">' . "\n", esc_attr($nonce));
 	}, 0);
 });
 

@@ -11,6 +11,22 @@ function wordpressTemplateReload() {
       if (file.endsWith(".php") || file.endsWith(".css")) return [];
     },
     configureServer(server) {
+      const proxyHost = process.env.VITE_HMR_HOST;
+      if (process.env.VITE_WP_PROXY_TARGET && proxyHost) {
+        const distributionOrigin = `https://wordpress.${proxyHost}`;
+        server.middlewares.use((req, res, next) => {
+          const path = req.url?.split("?")[0] ?? "";
+          const distributionAsset = /^\/wp-content\/themes\/ifh_theme\/dist\/assets\/[\w.-]+\.(?:css|js)$/.test(path);
+          const font = /^\/wp-content\/themes\/ifh_theme\/media\/fonts\/[\w.-]+\.woff2?$/.test(path);
+          if ((req.method === "GET" || req.method === "HEAD") && (distributionAsset || font)) {
+            res.appendHeader("Vary", "Origin");
+            if (req.headers.origin === distributionOrigin) {
+              res.setHeader("Access-Control-Allow-Origin", distributionOrigin);
+            }
+          }
+          next();
+        });
+      }
       const boot = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       let revision = 0;
       let generation = 0;
