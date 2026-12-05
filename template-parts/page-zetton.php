@@ -43,7 +43,7 @@ $salon_booking_url = 'https://beauty.hotpepper.jp/slnH000813497/';
         <span class="salon-lead__line block">いつもの自分をワンランク上の印象へ。</span>
       </p>
 
-      <dl class="salon-info relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-580 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
+      <dl class="salon-info relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
         <dt class="salon-info__term w-68 md:w-72">住　　所</dt>
         <dd class="salon-info__desc relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">〒370-0828<span class="salon-info__space max-md:hidden">　</span><br class="salon-info__break md:hidden">高崎市宮元町270<span class="salon-info__space max-md:hidden">　</span><br class="salon-info__break md:hidden">MIYAMOTOCHO BUILDING 1F</dd>
         <dt class="salon-info__term w-68 md:w-72">電　　話</dt>

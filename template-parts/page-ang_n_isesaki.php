@@ -28,7 +28,7 @@
          <span class="salon-lead__phrase inline-block">ご希望のデザインをご提供させて頂きます。</span>
        </p>
 
-       <dl class="salon-info relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-580 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
+       <dl class="salon-info relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
          <dt class="salon-info__term w-68 md:w-72">住　　所</dt>
          <dd class="salon-info__desc relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">〒372-0007　群馬県伊勢崎市安堀町207-1</dd>
          <dt class="salon-info__term w-68 md:w-72">電　　話</dt>
