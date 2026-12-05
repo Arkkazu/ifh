@@ -28,7 +28,7 @@ get_header();
   <?php get_template_part('inc', 'sp-menu'); ?>
 
   <!--  <script src="/wp-content/themes/ifh_theme/assets/js/swiper-bundle.min.js"></script>-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.js" integrity="sha384-UpSTlZpLDzenAXs6CRRa5gU7uk1xaEJy+7uIz+c0niFDR3yuAlqzV7w0SgZhmEX3" crossorigin="anonymous"></script>
   <script src="/wp-content/themes/ifh_theme/assets/js/collection.js"></script>
   <script src="/wp-content/themes/ifh_theme/assets/js/other-collection.js"></script>
 
