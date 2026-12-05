@@ -5,7 +5,8 @@ add_action('wp_enqueue_scripts', function () {
   /* ───── 環境判定 ───── */
   $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
   $host = preg_replace('/:\d+$/', '', $host);
-  $is_vite_proxy = $host === 'ifh.test' && ($_SERVER['HTTP_X_IFH_VITE'] ?? '') === '1';
+  // ローカルの正規URLは https://ifh.localhost/（旧 ifh.test は Caddy で転送）。Vite 経由の要求だけを開発モードにする。
+  $is_vite_proxy = in_array($host, ['ifh.localhost', 'ifh.test'], true) && ($_SERVER['HTTP_X_IFH_VITE'] ?? '') === '1';
   $is_direct_vite = in_array($host, ['localhost', '127.0.0.1'], true);
   $is_dev = $is_vite_proxy || $is_direct_vite;
   if (is_page() && ($is_dev || is_page('welfare'))) {
@@ -16,7 +17,7 @@ add_action('wp_enqueue_scripts', function () {
     }, 100);
   }
   $vite = $is_vite_proxy
-    ? 'https://ifh.test'
+    ? 'https://' . $host
     : ($is_direct_vite ? 'http://localhost:5173' : get_template_directory_uri() . '/dist/assets');
 
   $asset_version = function ($filename) {

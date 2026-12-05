@@ -12,7 +12,6 @@ $salon_booking_url = 'https://beauty.hotpepper.jp/slnH000809603/';
 <main id="main-content" class="relative pb-80 pc:pb-160">
   <section class="c-sec">
     <div class="c-width --sub">
-      <div class="c-salon-hero relative">
         <div class="c-salon-swiper swiper" data-salon-swiper>
           <div class="c-salon-swiper__wrapper swiper-wrapper">
             <?php foreach ($salon_slides as $index => $slide) : ?>
@@ -25,8 +24,6 @@ $salon_booking_url = 'https://beauty.hotpepper.jp/slnH000809603/';
             <?php endforeach; ?>
           </div>
         </div>
-        <button type="button" class="c-salon-hero__toggle absolute right-8 bottom-8 z-10 min-h-28 px-12 rounded-full border border-black bg-white text-12 leading-none text-black" data-salon-swiper-toggle>スライドを停止</button>
-      </div><!-- /.c-salon-hero -->
 
       <div class="underbar-ttl-wrap u-mt150">
         <h1 class="underbar-ttl u-block-center">flanella</h1>
