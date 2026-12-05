@@ -25,9 +25,9 @@
             if (have_rows('collection__repeat')) :
               while (have_rows('collection__repeat')) : the_row();
                 $collection__img = get_sub_field('collection__img'); ?>
-                <li class="c-model-slider__item swiper-slide">
+                <div class="c-model-slider__item swiper-slide">
                   <a href="<?php the_permalink(); ?>" class="c-model-slider__link"><img class="c-model-slider__img" src="<?php echo $collection__img['url'] ?>" alt="<?php echo $collection__img['alt'] ?>" width="<?php echo $collection__img['width'] ?>" height="<?php echo $collection__img['height'] ?>"></a>
-                </li>
+                </div>
           <?php
                 break;
               endwhile;

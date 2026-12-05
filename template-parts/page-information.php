@@ -12,7 +12,7 @@
                   </div>
                 </div> -->
            <div class="main_cont_title">
-             <h2><span>Information</span></h2>
+             <h1><span>Information</span></h1>
            </div>
 
            <div class="content_section u-mt150">

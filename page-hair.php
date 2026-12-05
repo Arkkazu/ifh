@@ -7,10 +7,8 @@ get_header();
 
   <div class="js-scroll-container mt-60 pc:mt-90 flex-1 overflow-x-hidden flex flex-col justify-between">
     <main class="pb-80 pc:pb-160">
+      <h1 class="sr-only">Hair</h1>
 
-      <!-- <div class="lower-kv --hair">
-        <span class="lower-kv__ttl">Ifh × BIANCA</span>
-      </div> -->
       <div class="h-[calc(100dvh-60rem)] pc:h-[calc(100dvh-90rem)] overflow-hidden">
         <picture>
           <source media="(min-width: 1272px)" srcset="/wp-content/themes/ifh_theme/media/images/hair/hair_top_pc.webp">
@@ -186,9 +184,9 @@ get_header();
                       if (have_rows('collection__repeat')) :
                         while (have_rows('collection__repeat')) : the_row();
                           $collection__img = get_sub_field('collection__img'); ?>
-                          <li class="c-model-slider__item swiper-slide">
+                          <div class="c-model-slider__item swiper-slide">
                             <a href="<?php the_permalink(); ?>" class="c-model-slider__link"><img class="c-model-slider__img" src="<?php echo $collection__img['url'] ?>" alt="<?php echo $collection__img['alt'] ?>" width="<?php echo $collection__img['width'] ?>" height="<?php echo $collection__img['height'] ?>"></a>
-                          </li>
+                          </div>
                     <?php
                           break;
                         endwhile;
@@ -302,6 +300,9 @@ get_header();
     document.addEventListener("DOMContentLoaded", function() {
       const videoElement = document.querySelector(".p-hair-video");
       const videoWrapper = document.querySelector(".p-hair-video-wrap");
+      if (!videoElement || !videoWrapper) {
+        return;
+      }
 
       videoWrapper.addEventListener("click", function() {
         if (videoElement.paused) {

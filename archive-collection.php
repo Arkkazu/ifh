@@ -10,7 +10,8 @@ get_header();
 
     <main id="main_area">
 
-      <div id="staff" class="lower">
+      <div class="lower">
+        <h1 class="sr-only">Collection</h1>
 
         <div class="main_cont fade">
 
