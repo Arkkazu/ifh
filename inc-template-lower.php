@@ -10,6 +10,8 @@ get_header();
     'template-parts/page-recruit-hair',
     'template-parts/page-recruit-nail',
     'template-parts/page-recruit-eye',
+    'template-parts/page-zetton',
+    'template-parts/page-flanella',
   ], true)) : ?>
     <a class="skip-link" href="#main-content"><?php esc_html_e('本文へ移動', 'ifh_theme'); ?></a>
   <?php endif; ?>
