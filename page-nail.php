@@ -292,7 +292,7 @@ get_header();
 
       <div class="mt-80 pc:mt-150">
         <div class="mx-auto max-w-560 pc:max-w-1300 px-40 pc:px-50">
-          <?php get_template_part('inc', 'nailsalon_list_tailwind'); ?>
+          <?php get_template_part('inc', 'nailsalon_list'); ?>
         </div>
       </div>
 
