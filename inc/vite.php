@@ -12,10 +12,6 @@ add_action('wp_enqueue_scripts', function () {
   $vite = $is_vite_proxy
     ? 'https://' . $host
     : ($is_direct_vite ? 'http://localhost:5173' : get_template_directory_uri() . '/dist/assets');
-  if ($host === 'wordpress.ifh.localhost') {
-    // Viteを迂回するローカル配布確認では、同じホストからビルド済みモジュールを読む。
-    $vite = 'https://wordpress.ifh.localhost' . wp_make_link_relative($vite);
-  }
 
   $asset_version = function ($filename) {
     $path = get_template_directory() . '/dist/assets/' . $filename;
@@ -73,7 +69,7 @@ add_action('wp_enqueue_scripts', function () {
 /**
  * Vite 生成 JS を ES Modules として読み込む
  */
-add_filter('script_loader_tag', function ($tag, $handle) {
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
   if (!in_array($handle, ['theme-main', 'page-script'], true)) {
     return $tag;
   }
@@ -81,9 +77,13 @@ add_filter('script_loader_tag', function ($tag, $handle) {
   $processor = new WP_HTML_Tag_Processor($tag);
   if ($processor->next_tag('script')) {
     $processor->set_attribute('type', 'module');
+    // ローカルの配布確認用ホストでも、現在のオリジンからモジュールを取得する。
+    if (str_starts_with($src, 'https://ifh.localhost/') && str_contains($src, '/dist/assets/')) {
+      $processor->set_attribute('src', wp_make_link_relative($src));
+    }
   }
   return $processor->get_updated_html();
-}, 10, 2);
+}, 10, 3);
 
 /**
  * Vite 生成 CSS のうち theme-style は preload + onload で読み込む
