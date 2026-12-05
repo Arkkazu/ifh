@@ -11,7 +11,7 @@ get_header();
   <div data-page-scroll-container class="ifh-front-page__scroll js-scroll-container overflow-x-hidden flex flex-col justify-between max-pc:pb-[calc(100vw_*_(250_/_1563))]">
     <main id="main-content" class="pb-80 pc:pb-160">
 
-      <div data-home-hero aria-label="メインビジュアル" class="splide splide-home-kv h-[calc(100dvh-60rem)] pc:h-[calc(100dvh-90rem)] overflow-hidden">
+      <div data-home-hero role="region" aria-label="メインビジュアル" class="splide splide-home-kv h-[calc(100dvh-60rem)] pc:h-[calc(100dvh-90rem)] overflow-hidden">
         <div class="splide__track h-full">
           <ul class="splide__list">
 
