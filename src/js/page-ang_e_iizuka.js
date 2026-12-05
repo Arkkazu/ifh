@@ -1,4 +1,4 @@
-const salonSwiper = new Swiper(".c-salon-swiper", {
+const salonSwiper = new Swiper("[data-salon-swiper]", {
   loop: true,
   effect: "fade", //slide,fade,cube,coverflow,flip
 
