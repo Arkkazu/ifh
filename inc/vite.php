@@ -9,16 +9,13 @@ add_action('wp_enqueue_scripts', function () {
   $is_vite_proxy = in_array($host, ['ifh.localhost', 'ifh.test'], true) && ($_SERVER['HTTP_X_IFH_VITE'] ?? '') === '1';
   $is_direct_vite = in_array($host, ['localhost', '127.0.0.1'], true);
   $is_dev = $is_vite_proxy || $is_direct_vite;
-  if (is_page() && ($is_dev || is_page('welfare'))) {
-    // 開発用・福利厚生用モジュールと旧ページバンドルの二重実行を避ける。
-    $page_script_handle = 'page-' . get_post_field('post_name');
-    add_action('wp_enqueue_scripts', static function () use ($page_script_handle) {
-      wp_dequeue_script($page_script_handle);
-    }, 100);
-  }
   $vite = $is_vite_proxy
     ? 'https://' . $host
     : ($is_direct_vite ? 'http://localhost:5173' : get_template_directory_uri() . '/dist/assets');
+  if ($host === 'wordpress.ifh.localhost') {
+    // Viteを迂回するローカル配布確認では、同じホストからビルド済みモジュールを読む。
+    $vite = 'https://wordpress.ifh.localhost' . wp_make_link_relative($vite);
+  }
 
   $asset_version = function ($filename) {
     $path = get_template_directory() . '/dist/assets/' . $filename;
@@ -48,94 +45,45 @@ add_action('wp_enqueue_scripts', function () {
   }
 
   /* ───── ページ専用バンドル ───── */
-  $candidates = [];
-
-  /* 1) テンプレートファイル名（例: archive-staff.php → archive-staff.js） */
-  if (isset($GLOBALS['template'])) {
-    $base = basename($GLOBALS['template'], '.php');
-    $candidates[] = "src/js/{$base}.js";
-  }
-
-  /* 2) 投稿タイプ別汎用 (例: archive-{post_type}.js / single-{post_type}.js) */
-  if (is_post_type_archive()) {
-    $pt = get_query_var('post_type');
-
-    if (is_array($pt)) {
-      $pt = reset($pt);
+  $theme_dir = get_template_directory();
+  foreach (ifh_page_script_candidates() as $entry) {
+    $filename = $entry . '.js';
+    $script = $is_dev ? 'src/js/' . $filename : $filename;
+    $local_path = $is_dev ? $script : 'dist/assets/' . $script;
+    if (!is_file($theme_dir . '/' . $local_path)) {
+      continue;
     }
 
-    if (is_string($pt) && $pt !== '') {
-      $candidates[] = "src/js/archive-{$pt}.js";
+    $style = $entry . '.css';
+    if (!$is_dev && is_file($theme_dir . '/dist/assets/' . $style)) {
+      wp_enqueue_style('page-style', $vite . '/' . $style, [], $asset_version($style));
     }
-  }
-  if (is_singular()) {
-    $pt = get_post_type();
-    $candidates[] = "src/js/single-{$pt}.js";
-  }
 
-  /* 3) 固定ページ slug (例: page-{slug}.js) */
-  if (is_page()) {
-    $slug = get_post_field('post_name');
-    $candidates[] = "src/js/page-{$slug}.js";
-  }
-
-  /* 重複除去 */
-  $candidates = array_unique($candidates);
-
-  /* ファイルが存在する最初の候補を採用 */
-  foreach ($candidates as $rel_path) {
-
-    $prod_path = get_template_directory() . '/dist/assets/' . basename($rel_path, '.js') . '.js';
-
-    if ($is_dev) {
-      if (!file_exists(get_template_directory() . '/' . $rel_path)) {
-        continue;
-      }
-      add_action(
-        'wp_footer',
-        fn() =>
-        print('<script type="module" src="' . $vite . '/' . $rel_path . '"></script>')
-      );
-      break;
-    } elseif (file_exists($prod_path)) {
-      $page_base = basename($rel_path, '.js');
-      $page_style = $page_base . '.css';
-      $page_style_path = get_template_directory() . '/dist/assets/' . $page_style;
-
-      if (file_exists($page_style_path)) {
-        wp_enqueue_style(
-          'page-style',
-          $vite . '/' . $page_style,
-          [],
-          $asset_version($page_style)
-        );
-      }
-
-      $page_script = $page_base . '.js';
-
-      wp_enqueue_script(
-        'page-script',
-        $vite . '/' . $page_script,
-        [],
-        $asset_version($page_script),
-        true
-      );
-      break;
-    }
+    wp_enqueue_script(
+      'page-script',
+      $vite . '/' . $script,
+      [],
+      $is_dev ? null : $asset_version($filename),
+      true
+    );
+    break;
   }
 }, 10);
 
 /**
  * Vite 生成 JS を ES Modules として読み込む
  */
-add_filter('script_loader_tag', function ($tag, $handle, $src) {
-  $module_handles = ['theme-main', 'page-script'];
-
-  if (in_array($handle, $module_handles, true)) {
-    return sprintf('<script type="module" src="%s"></script>', esc_url($src));
+add_filter('script_loader_tag', function ($tag, $handle) {
+  if (!in_array($handle, ['theme-main', 'page-script'], true)) {
+    return $tag;
   }
-  return $tag;
-}, 10, 3);
+
+  $processor = new WP_HTML_Tag_Processor($tag);
+  if ($processor->next_tag('script')) {
+    $processor->set_attribute('type', 'module');
+  }
+  return $processor->get_updated_html();
+}, 10, 2);
 
 /**
  * Vite 生成 CSS のうち theme-style は preload + onload で読み込む
