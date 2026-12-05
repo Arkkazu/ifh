@@ -28,15 +28,15 @@
          <span class="inline-block">ご希望のデザインをご提供させて頂きます。</span>
        </p>
 
-       <dl class="relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
+       <dl class="relative mx-auto flex flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 md:before:left-72 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] mt-80 md:mt-150">
          <dt class="w-68 md:w-72">住　　所</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">〒371-0846　群馬県前橋市元総社町1983</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">〒371-0846　群馬県前橋市元総社町1983</dd>
          <dt class="w-68 md:w-72">電　　話</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">027-289-9332</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">027-289-9332</dd>
          <dt class="w-68 md:w-72">営業時間</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">平　日 …&nbsp;10:00～19:00<br>土・日 …&emsp;9:00～19:00</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">平　日 …&nbsp;10:00～19:00<br>土・日 …&emsp;9:00～19:00</dd>
          <dt class="w-68 md:w-72">定 休 日</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">第2月曜日</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">第2月曜日</dd>
        </dl>
        <div class="flex flex-col items-center justify-center gap-20 md:gap-40 mt-80 md:mt-150">
          <a href="https://maps.app.goo.gl/QkYosu1qzQ9gBnbj6" target='_blank' class="flex min-h-32 w-full max-w-580 items-center justify-center rounded-16 border border-black bg-white transition-all duration-500 hoverable:hover:border-[#9e9e9e] hoverable:hover:bg-[#9e9e9e] hoverable:hover:text-white">MAP</a>

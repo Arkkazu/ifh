@@ -43,17 +43,17 @@ $salon_booking_url = 'https://beauty.hotpepper.jp/slnH000809603/';
         <span class="block">最善を尽くさせていただきます</span>
       </p>
 
-      <dl class="relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
+      <dl class="relative mx-auto flex flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 md:before:left-72 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] mt-80 md:mt-150">
         <dt class="w-68 md:w-72">住　　所</dt>
-        <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">〒370-0828<span class="max-md:hidden">　</span><br class="md:hidden">高崎市宮元町270<span class="max-md:hidden">　</span><br class="md:hidden">MIYAMOTOCHO BUILDING 1F</dd>
+        <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">〒370-0828<span class="max-md:hidden">　</span><br class="md:hidden">高崎市宮元町270<span class="max-md:hidden">　</span><br class="md:hidden">MIYAMOTOCHO BUILDING 1F</dd>
         <dt class="w-68 md:w-72">電　　話</dt>
-        <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">027-386-9862</dd>
+        <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">027-386-9862</dd>
         <dt class="w-68 md:w-72">営業時間</dt>
-        <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">9:00～18:00 <br class="md:hidden"><span class="max-md:hidden">（</span><span>カット受付 17:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span>パーマ・カラー受付 16:00</span><span class="max-md:hidden">）</span></dd>
+        <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">9:00～18:00 <br class="md:hidden"><span class="max-md:hidden">（</span><span>カット受付 17:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span>パーマ・カラー受付 16:00</span><span class="max-md:hidden">）</span></dd>
         <dt class="w-68 md:w-72">定 休 日</dt>
-        <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">月曜日</dd>
+        <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">月曜日</dd>
         <dt class="w-68 md:w-72">駐 車 場</dt>
-        <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">あらまちパーク（¥5,000で60分無料）</dd>
+        <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">あらまちパーク（¥5,000で60分無料）</dd>
       </dl>
 
       <div class="flex flex-col items-center justify-center gap-20 md:gap-40 mt-80 md:mt-150">

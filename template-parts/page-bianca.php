@@ -43,15 +43,15 @@
          <span class="inline-block">再現性のある技術を得意としています。</span>
        </p>
 
-       <dl class="relative mx-auto flex max-w-335 flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] md:before:left-72 mt-80 md:mt-150">
+       <dl class="relative mx-auto flex flex-wrap gap-y-8 md:max-w-640 before:absolute before:top-0 before:left-68 md:before:left-72 before:h-full before:w-px before:bg-[#9e9e9e] before:content-[''] mt-80 md:mt-150">
          <dt class="w-68 md:w-72">住　　所</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">〒371-0846　群馬県前橋市元総社町1983</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">〒371-0846　群馬県前橋市元総社町1983</dd>
          <dt class="w-68 md:w-72">電　　話</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">027-289-9332</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">027-289-9332</dd>
          <dt class="w-68 md:w-72">営業時間</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">平　日 …&nbsp;10:00～19:00 <br class="md:hidden"><span class="max-md:hidden">（</span><span class="max-md:inline-block max-md:ml-[4.8em]">カット受付 18:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span class="max-md:inline-block max-md:ml-[4.8em]">パーマ・カラ―受付 17:00</span><span class="max-md:hidden">）</span><br>土・日 …&emsp;9:00～19:00<br class="md:hidden"><span class="max-md:hidden">（</span><span class="max-md:inline-block max-md:ml-[4.8em]">カット受付 18:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span class="max-md:inline-block max-md:ml-[4.8em]">パーマ・カラ―受付 17:00</span><span class="max-md:hidden">）</span></dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">平　日 …&nbsp;10:00～19:00 <br class="md:hidden"><span class="max-md:hidden">（</span><span class="max-md:inline-block max-md:ml-[4.8em]">カット受付 18:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span class="max-md:inline-block max-md:ml-[4.8em]">パーマ・カラ―受付 17:00</span><span class="max-md:hidden">）</span><br>土・日 …&emsp;9:00～19:00<br class="md:hidden"><span class="max-md:hidden">（</span><span class="max-md:inline-block max-md:ml-[4.8em]">カット受付 18:00</span><br class="md:hidden"><span class="max-md:hidden"> / </span><span class="max-md:inline-block max-md:ml-[4.8em]">パーマ・カラ―受付 17:00</span><span class="max-md:hidden">）</span></dd>
          <dt class="w-68 md:w-72">定 休 日</dt>
-         <dd class="relative w-[calc(100%-68rem)] pl-16 md:w-[calc(100%-72rem)]">第2月曜日</dd>
+         <dd class="relative w-[calc(100%-68rem)] md:w-[calc(100%-72rem)] pl-16">第2月曜日</dd>
        </dl>
 
        <div class="flex flex-col items-center justify-center gap-20 md:gap-40 mt-80 md:mt-150">
