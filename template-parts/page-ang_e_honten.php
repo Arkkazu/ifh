@@ -1,4 +1,4 @@
- <main class="relative pb-80 pc:pb-160">
+ <main id="main-content" class="relative pb-80 pc:pb-160">
    <section class="mt-80 md:mt-150">
      <div class="mx-auto px-20 md:px-30 lg:px-50 pc:px-0 max-w-756">
        <!-- スライダーのコンテナ -->

@@ -12,6 +12,19 @@ get_header();
     'template-parts/page-recruit-eye',
     'template-parts/page-zetton',
     'template-parts/page-flanella',
+    'template-parts/page-honten',
+    'template-parts/page-iizuka',
+    'template-parts/page-gumigumi',
+    'template-parts/page-bianca',
+    'template-parts/page-bianca_isesaki',
+    'template-parts/page-ang_n_honten',
+    'template-parts/page-ang_n_iizuka',
+    'template-parts/page-ang_n_isesaki',
+    'template-parts/page-ang_n_maebashi',
+    'template-parts/page-ang_e_honten',
+    'template-parts/page-ang_e_iizuka',
+    'template-parts/page-ang_e_isesaki',
+    'template-parts/page-ang_e_maebashi',
   ], true)) : ?>
     <a class="skip-link" href="#main-content"><?php esc_html_e('本文へ移動', 'ifh_theme'); ?></a>
   <?php endif; ?>

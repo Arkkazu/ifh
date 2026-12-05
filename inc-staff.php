@@ -16,8 +16,8 @@
 </div>
 <div class="z-3 absolute bottom-10 right-10 flex gap-x-8">
   <span class="text-white font-inter-tight font-light text-12 leading-none">more</span>
-  <svg class="w-10" id="" data-name="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.16 10.17">
-    <g id="" data-name="">
+  <svg class="w-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.16 10.17">
+    <g>
       <g>
         <polygon class="fill-white" points="5.07 10.17 4.72 9.82 9.45 5.09 4.72 .35 5.07 0 10.16 5.09 5.07 10.17" />
         <polygon class="fill-white" points=".35 10.17 0 9.82 4.73 5.09 0 .35 .35 0 5.44 5.09 .35 10.17" />
