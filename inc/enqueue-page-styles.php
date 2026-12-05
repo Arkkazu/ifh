@@ -5,8 +5,8 @@ add_action('wp_enqueue_scripts', function () {
     return;
   }
 
-  // CDN
-  $swiper_css = 'https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css';
+  // CDN（版を固定し、下の style_loader_tag で integrity を付ける）
+  $swiper_css = 'https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.css';
 
   // テーマ内 CSS の安全なバージョン取得
   $ver = function (string $rel_path): ?int {
@@ -80,3 +80,15 @@ add_action('wp_enqueue_scripts', function () {
   );
 }, 20);
 //// end 各ページのcss設定
+// Swiper の CDN の CSS に改ざん検知（SRI）を付ける。版は上の $swiper_css（10.3.1）と一致させる。
+add_filter('style_loader_tag', static function ($html, $handle) {
+  if ($handle !== 'swiper') {
+    return $html;
+  }
+  $tag = new WP_HTML_Tag_Processor($html);
+  if ($tag->next_tag('link')) {
+    $tag->set_attribute('integrity', 'sha384-WDy11dc+3v52BOTt9WHuWenX6bjqGVBwYrU4XtgPIrneMtg1bXhpmWEZECSNrasO');
+    $tag->set_attribute('crossorigin', 'anonymous');
+  }
+  return $tag->get_updated_html();
+}, 10, 2);
