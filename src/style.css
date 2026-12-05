@@ -249,6 +249,11 @@ button {
   display: flex;
   justify-content: space-between;
   pointer-events: none;
+  @media (width < 768px) {
+    bottom: calc(16vw + 20px);
+    justify-content: center;
+    gap: 12px;
+  }
 }
 .splide-home-kv .splide__arrow {
   display: grid;

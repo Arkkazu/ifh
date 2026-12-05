@@ -261,7 +261,7 @@ get_header();
                           $collection__img = get_sub_field('collection__img');
                           $collection_url = ifh_front_webp_url($collection__img['url'] ?? '');
                           if ($collection_url === '') {
-                            continue;
+                            $collection_url = get_theme_file_uri('assets/media/images/lower/nowprinting.webp');
                           }
                           ?>
                           <li class="splide__slide">
