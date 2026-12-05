@@ -85,6 +85,38 @@
        </a>
      </div>
      <div class="logo">
+       <a href="/zetton/">
+         <div class="shop_img">
+           <img src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-zetton.webp" alt="" width="680" height="300">
+         </div>
+         <div class="shop_name">
+           <p><span>ZettoN</span></p>
+         </div>
+         <div class="shop_address">
+           <p><span>群馬県高崎市宮元町270 MIYAMOTOCHO BUILDING 1F</span></p>
+         </div>
+         <div class="shop_tel">
+           <p><span>027-386-2461</span></p>
+         </div>
+       </a>
+     </div>
+     <div class="logo">
+       <a href="/flanella/">
+         <div class="shop_img">
+           <img src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-flanella.webp" alt="" width="680" height="300">
+         </div>
+         <div class="shop_name">
+           <p><span>flanella</span></p>
+         </div>
+         <div class="shop_address">
+           <p><span>群馬県高崎市宮元町270 MIYAMOTOCHO BUILDING 1F</span></p>
+         </div>
+         <div class="shop_tel">
+           <p><span>027-386-9862</span></p>
+         </div>
+       </a>
+     </div>
+     <div class="logo">
        <a href="/gumigumi/">
          <div class="shop_img">
            <img src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-gumigumi.jpg" alt="" width="680" height="300">
