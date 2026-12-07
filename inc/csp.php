@@ -29,15 +29,27 @@ add_action('send_headers', function () {
 		'https://www.google-analytics.com',
 	];
 
+	// GA4 の計測送信先。Google の CSP ガイド（Google Analytics・広告機能あり）に合わせる。
+	// 国別ドメインはワイルドカードで書けないため、日本の google.co.jp を個別に入れる。
 	$google_connect = [
-		'https://www.google-analytics.com',
-		'https://region1.google-analytics.com',
-		'https://stats.g.doubleclick.net',
+		'https://www.googletagmanager.com',
+		'https://*.google-analytics.com',
+		'https://*.google.com',
+		'https://*.google.co.jp',
+		'https://*.g.doubleclick.net',
+		'https://pagead2.googlesyndication.com',
 	];
 
 	$google_img = [
-		'https://www.google-analytics.com',
-		'https://stats.g.doubleclick.net',
+		'https://www.googletagmanager.com',
+		'https://*.google-analytics.com',
+		'https://*.google.com',
+		'https://*.google.co.jp',
+		'https://*.g.doubleclick.net',
+	];
+
+	$google_frame = [
+		'https://www.googletagmanager.com',
 	];
 
 	$fonts = [
@@ -122,7 +134,7 @@ add_action('send_headers', function () {
 		$policy .= "font-src 'self' data:" . $join(array_merge([$theme_origin], $fonts)) . "; ";
 		$policy .= "connect-src 'self'" . $join(array_merge($dev_sources, $google_connect)) . "; ";
 		$policy .= "media-src 'self'" . $join([$theme_origin, $uploads_origin]) . "; ";
-		$policy .= "frame-src 'none'; manifest-src 'self'; worker-src 'none'; ";
+		$policy .= "frame-src" . $join($google_frame) . "; manifest-src 'self'; worker-src 'none'; ";
 		header('Content-Security-Policy: ' . $policy . 'report-uri /csp-report-endpoint; report-to csp-endpoint');
 		header('X-Frame-Options: SAMEORIGIN');
 	} else {
