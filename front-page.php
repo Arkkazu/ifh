@@ -366,6 +366,38 @@ get_header();
                 </a>
               </div>
               <div class="logo">
+                <a class="block" href="/zetton/">
+                  <div class="aspect-[680/300]">
+                    <img class="w-full h-full object-cover" src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-zetton.webp" alt="" width="680" height="300">
+                  </div>
+                  <div class="mt-5 text-14 pc:text-16 font-normal font-josefin">
+                    <p><span>ZettoN</span></p>
+                  </div>
+                  <div class="text-12 pc:text-14 leading-[1.6]">
+                    <p><span>群馬県高崎市宮元町270 MIYAMOTOCHO BUILDING 1F</span></p>
+                  </div>
+                  <div class="text-12 pc:text-14 leading-[1.6]">
+                    <p><span>027-386-2461</span></p>
+                  </div>
+                </a>
+              </div>
+              <div class="logo">
+                <a class="block" href="/flanella/">
+                  <div class="aspect-[680/300]">
+                    <img class="w-full h-full object-cover" src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-flanella.webp" alt="" width="680" height="300">
+                  </div>
+                  <div class="mt-5 text-14 pc:text-16 font-normal font-josefin">
+                    <p><span>flanella</span></p>
+                  </div>
+                  <div class="text-12 pc:text-14 leading-[1.6]">
+                    <p><span>群馬県高崎市宮元町270 MIYAMOTOCHO BUILDING 1F</span></p>
+                  </div>
+                  <div class="text-12 pc:text-14 leading-[1.6]">
+                    <p><span>027-386-9862</span></p>
+                  </div>
+                </a>
+              </div>
+              <div class="logo">
                 <a class="block" href="/gumigumi/">
                   <div class="aspect-[680/300]">
                     <img class="w-full h-full object-cover" src="/wp-content/themes/ifh_theme/assets/media/images/lower/shop-gumigumi.webp" alt="" width="680" height="300">
