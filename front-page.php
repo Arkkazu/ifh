@@ -187,7 +187,7 @@ get_header();
                       <div class="mt-10 aspect-[16/9] overflow-hidden relative">
                         <?php
                         $thumbnail = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
-                        $thumbnail_url = ifh_front_webp_url($thumbnail[0] ?? '');
+                        $thumbnail_url = ifh_front_webp_url($thumbnail[0] ?? '') ?: ($thumbnail[0] ?? '');
                         ?>
                         <img class="w-full h-full object-cover"
                           src="<?php echo esc_url($thumbnail_url ?: get_theme_file_uri('assets/media/images/lower/nowprinting.webp')); ?>"
@@ -259,7 +259,7 @@ get_header();
                       if (have_rows('collection__repeat')) :
                         while (have_rows('collection__repeat')) : the_row();
                           $collection__img = get_sub_field('collection__img');
-                          $collection_url = ifh_front_webp_url($collection__img['url'] ?? '');
+                          $collection_url = ifh_front_webp_url($collection__img['url'] ?? '') ?: ($collection__img['url'] ?? '');
                           if ($collection_url === '') {
                             $collection_url = get_theme_file_uri('assets/media/images/lower/nowprinting.webp');
                           }
