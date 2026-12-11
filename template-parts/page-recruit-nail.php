@@ -40,7 +40,7 @@
                   </span>
                 </div>
               </div>
-              <ol class="recruit-holiday mt-8 md:mt-16"><li class="recruit-holiday__item">1.週休2日または<br class="recruit-holiday__break">完全週休2日の選択制</li><li class="recruit-holiday__item">2.有給休暇（10日から）</li><li class="recruit-holiday__item">3.連休最大6日間OK!!</li><li class="recruit-holiday__item">4.土日の休日選択制</li></ol>
+              <ol class="recruit-holiday mt-8 md:mt-16"><li class="recruit-holiday__item">1.週休2日または<br class="recruit-holiday__break">完全週休2日の選択制</li><li class="recruit-holiday__item">2.有給休暇（10日から）</li><li class="recruit-holiday__item">3.連休最大6日間OK!!</li><li class="recruit-holiday__item">4.土日の休日取得可能</li></ol>
             </div>
             <div class="recruit-page__group w-[calc((100%_-_8rem)/2)] md:w-[calc((100%-(24px*2))/3)] py-24 px-8 md:px-14 aspect-square bg-[#EDE8E1] mix-blend-multiply flex flex-col items-center">
               <span class="recruit-page__label text-18 md:text-24 font-inter-tight leading-none">Academy</span>
