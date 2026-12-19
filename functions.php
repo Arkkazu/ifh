@@ -209,6 +209,7 @@ function ifh_build_store_node(array $s, string $org_id): array
     'address' => [
       '@type' => 'PostalAddress',
       'addressCountry' => 'JP',
+      'postalCode' => $s['postal'] ?? null,
       'addressRegion' => $s['region'] ?? '群馬県',
       'addressLocality' => $s['locality'] ?? null,
       'streetAddress' => $s['street'] ?? null,
@@ -422,6 +423,33 @@ add_action('wp_head', function () {
       'street' => '安堀町207-1',
     ],
     [
+      'id' => home_url('/zetton/') . '#localbusiness',
+      'type' => 'HairSalon',
+      'name' => 'ZettoN',
+      'url' => home_url('/zetton/'),
+      'tel' => '+81-27-386-2461',
+      'postal' => '370-0828',
+      'region' => '群馬県',
+      'locality' => '高崎市',
+      'street' => '宮元町270 MIYAMOTOCHO BUILDING 1F',
+      'image' => home_url('/wp-content/themes/ifh_theme/assets/media/images/lower/shop-zetton.webp'),
+      // 高崎ページの「市内3美容室」には含めない。
+      'takasaki' => false,
+    ],
+    [
+      'id' => home_url('/flanella/') . '#localbusiness',
+      'type' => 'HairSalon',
+      'name' => 'flanella',
+      'url' => home_url('/flanella/'),
+      'tel' => '+81-27-386-9862',
+      'postal' => '370-0828',
+      'region' => '群馬県',
+      'locality' => '高崎市',
+      'street' => '宮元町270 MIYAMOTOCHO BUILDING 1F',
+      'image' => home_url('/wp-content/themes/ifh_theme/assets/media/images/lower/shop-flanella.webp'),
+      'takasaki' => false,
+    ],
+    [
       'id' => home_url('/gumigumi/') . '#localbusiness',
       'type' => 'HairSalon',
       'name' => 'GumiGumi by Ifh（グミグミ バイ イフ）',
@@ -520,7 +548,7 @@ add_action('wp_head', function () {
 
   // 高崎ページ用（高崎市内の全店を対象）
   $stores_takasaki = array_values(array_filter($stores_all, function ($s) {
-    return ($s['locality'] ?? '') === '高崎市';
+    return ($s['locality'] ?? '') === '高崎市' && ($s['takasaki'] ?? true);
   }));
 
   foreach ($stores_takasaki as &$s) {
@@ -639,96 +667,76 @@ add_action('wp_head', function () {
 //// end 構造化データ（共通）
 
 // 高崎ページ専用 FAQPage 構造化データ
+/**
+ * 高崎ページの「よくあるご質問」。画面（template-parts/page-takasaki.php）と
+ * FAQPage 構造化データの両方をこの一覧から出力し、文言の食い違いを防ぐ。
+ *
+ * @return array<int, array{q: string, a: string}>
+ */
+function ifh_takasaki_faqs(): array
+{
+  return [
+    [
+      'q' => '高崎市でおすすめの美容室はどこですか？',
+      'a' => '高崎市内に美容室3店舗・ネイルサロン・アイラッシュサロンを展開するIfh（イフ）グループがおすすめです。丁寧なカウンセリング・高い技術力・全店舗駐車場完備・ネット予約対応で、多くの地域の方にご利用いただいています。',
+    ],
+    [
+      'q' => '高崎市で縮毛矯正・髪質改善が得意な美容室はありますか？',
+      'a' => 'はい。Ifhグループでは縮毛矯正・髪質改善に力を入れており、クセ毛・うねり・広がりにお悩みの方から多くのご支持をいただいています。ダメージを最小限に抑えながら、自然なまとまりある仕上がりを実現します。',
+    ],
+    [
+      'q' => '高崎市でヘアカラー・白髪染めが上手な美容室はどこですか？',
+      'a' => 'Ifhグループではインナーカラー・グラデーションカラー・白髪染め・グレイカラーまで幅広く対応しています。高崎市でカラーが得意な美容室をお探しの方に、肌色・ライフスタイルに合わせたカラープランをご提案します。',
+    ],
+    [
+      'q' => 'ネット予約はできますか？当日予約は可能ですか？',
+      'a' => 'はい、ホットペッパービューティーからのネット予約に対応しており、24時間いつでもご予約いただけます。当日のご予約はお電話にてご確認ください。お急ぎの場合は各店舗へ直接お電話いただくとスムーズです。',
+    ],
+    [
+      'q' => '駐車場はありますか？',
+      'a' => 'はい、全店舗に駐車場を完備しています。Ifh本店は40台、Ifh飯塚は16台、GumiGumi by Ifhは店舗前に駐車スペースがあります。高崎市の美容室をお車でお探しの方も安心してご来店いただけます。',
+    ],
+    [
+      'q' => '定休日と営業時間を教えてください。',
+      'a' => 'Ifh本店・Ifh飯塚は平日10:00〜19:00・土日9:00〜19:00営業、第2月曜日が定休日です（カット受付18:00まで、パーマ・カラー受付17:00まで）。GumiGumi by Ifhは9:00〜18:00営業、毎週月曜・第1・第3日曜が定休日です。',
+    ],
+    [
+      'q' => 'ネイルやアイラッシュも一緒に受けられますか？',
+      'a' => 'はい。Ifhグループでは「Angelique Nail（ネイルサロン）」と「Angelique Eye（アイラッシュサロン）」も高崎市内2店舗で展開しています。ヘア・ネイル・アイをまとめてご予約いただくことが可能です。',
+    ],
+    [
+      'q' => '高崎市のどのエリアから通えますか？',
+      'a' => '棟高・飯塚エリアを中心に、問屋町・倉賀野・北高崎・井野・箕郷・群馬町・吉井・新町方面はもちろん、藤岡市・渋川市・安中市・吉岡町・榛東村・玉村町など周辺市町村からも多くのお客様にご来店いただいています。全店舗駐車場完備です。',
+    ],
+    [
+      'q' => '初めてでも利用できますか？',
+      'a' => 'もちろんです。高崎市のIfhは初めてのお客様を大歓迎しています。ご来店後に丁寧なカウンセリングを行い、ご希望のスタイルや髪のお悩みをヒアリングした上で施術を進めますので、お気軽にご来店ください。',
+    ],
+    [
+      'q' => '子連れでも利用できますか？',
+      'a' => '詳細はご来店予定の店舗へ直接お問い合わせください。ご予約の際に事前にご相談いただくとスムーズにご対応できます。お気軽にお電話ください。',
+    ],
+  ];
+}
+
 add_action('wp_head', function () {
   if (!is_page('takasaki')) {
     return;
   }
 
   $faq_schema = [
-    '@context' => 'https://schema.org',
-    '@type'    => 'FAQPage',
-    'mainEntity' => [
-      [
+    '@context'   => 'https://schema.org',
+    '@type'      => 'FAQPage',
+    'mainEntity' => array_map(static function (array $faq): array {
+      return [
         '@type'          => 'Question',
-        'name'           => '高崎市でおすすめの美容室はどこですか？',
+        'name'           => $faq['q'],
         'acceptedAnswer' => [
           '@type' => 'Answer',
-          'text'  => '高崎市内に美容室3店舗・ネイルサロン2店舗・アイラッシュサロン2店舗を展開するIfh（イフ）グループがおすすめです。丁寧なカウンセリング・高い技術力・全店舗駐車場完備・ネット予約対応で、多くの地域の方にご利用いただいています。',
+          'text'  => $faq['a'],
         ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '高崎市で縮毛矯正・髪質改善が得意な美容室はありますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'はい。Ifhグループでは縮毛矯正・髪質改善に力を入れており、クセ毛・うねり・広がりにお悩みの方から多くのご支持をいただいています。ダメージを最小限に抑えながら自然なまとまりある仕上がりを実現します。高崎市で縮毛矯正をお探しの方はぜひご相談ください。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '高崎市でヘアカラー・白髪染めが上手な美容室はどこですか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'Ifhグループでは、トレンドのインナーカラー・グラデーションカラーから白髪を自然にカバーする白髪染めまで幅広く対応しています。高崎市でカラーが得意な美容室をお探しの方に、お客様の肌色・ライフスタイルに合わせたカラープランをご提案します。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => 'ネット予約はできますか？当日予約は可能ですか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'はい、ホットペッパービューティーからのネット予約に対応しており、24時間いつでもご予約いただけます。当日のご予約はお電話にてご確認ください。お急ぎの場合は各店舗へ直接お電話いただくとスムーズです。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '駐車場はありますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'はい、全店舗に駐車場を完備しています。Ifh本店は40台、Ifh飯塚は16台、GumiGumi by Ifhは店舗前に駐車スペースがあります。高崎市の美容室をお車でお探しの方も安心してご来店いただけます。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '定休日と営業時間を教えてください。',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'Ifh本店・Ifh飯塚は平日10:00〜19:00・土日9:00〜19:00営業、第2月曜日が定休日です（カット受付18:00まで、パーマ・カラー受付17:00まで）。GumiGumi by Ifhは9:00〜18:00営業、毎週月曜・第1・第3日曜が定休日です。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => 'ネイルやアイラッシュも一緒に受けられますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'はい。Ifhグループでは「Angelique Nail（ネイルサロン）」と「Angelique Eye（アイラッシュサロン）」も高崎市内2店舗で展開しています。ヘア・ネイル・アイをトータルにご予約いただくことが可能です。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '初めてでも利用できますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'もちろんです。高崎市のIfhは初めてのお客様を大歓迎しています。ご来店後に丁寧なカウンセリングを行い、ご希望のスタイルや髪のお悩みをヒアリングした上で施術を進めますので、お気軽にご来店ください。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '高崎市のどのエリアから通えますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => 'Ifhグループは高崎市の棟高・飯塚エリアを中心に、問屋町・倉賀野・北高崎・井野・箕郷・群馬町・吉井・新町方面はもちろん、藤岡市・渋川市・安中市・吉岡町・榛東村・玉村町など周辺市町村からも多くのお客様にご来店いただいています。全店舗に駐車場を完備していますので、お車でのご来店も安心です。',
-        ],
-      ],
-      [
-        '@type'          => 'Question',
-        'name'           => '子連れでも利用できますか？',
-        'acceptedAnswer' => [
-          '@type' => 'Answer',
-          'text'  => '詳細はご来店予定の店舗へ直接お問い合わせください。駐車場が完備されており、お車でのご来店が可能です。ご予約の際に事前にご相談いただくとスムーズです。',
-        ],
-      ],
-    ],
+      ];
+    }, ifh_takasaki_faqs()),
   ];
 
   echo "\n" . '<script type="application/ld+json">' .
@@ -736,3 +744,48 @@ add_action('wp_head', function () {
     "</script>\n";
 }, 20);
 //// end 高崎ページ FAQPage 構造化データ
+
+// 投稿（お知らせ）詳細の Article 構造化データ
+add_action('wp_head', function () {
+  if (!is_singular('post')) {
+    return;
+  }
+
+  $post_id = get_queried_object_id();
+  $home    = home_url('/');
+  $url     = get_permalink($post_id);
+  $article = [
+    '@context'         => 'https://schema.org',
+    '@type'            => 'Article',
+    '@id'              => $url . '#article',
+    'headline'         => wp_strip_all_tags(get_the_title($post_id)),
+    'url'              => $url,
+    'mainEntityOfPage' => $url,
+    'datePublished'    => get_the_date('c', $post_id),
+    'dateModified'     => get_the_modified_date('c', $post_id),
+    'inLanguage'       => 'ja',
+    'author'           => [
+      '@type' => 'Organization',
+      '@id'   => $home . '#organization',
+      'name'  => 'Ifh（イフ）グループ',
+      'url'   => $home,
+    ],
+    'publisher'        => [
+      '@type' => 'Organization',
+      '@id'   => $home . '#organization',
+      'name'  => 'Ifh（イフ）グループ',
+      'url'   => $home,
+      'logo'  => get_template_directory_uri() . '/assets/media/images/common/ifhgroup_logo.svg',
+    ],
+  ];
+
+  $image = get_the_post_thumbnail_url($post_id, 'full');
+  if ($image) {
+    $article['image'] = $image;
+  }
+
+  echo "\n" . '<script type="application/ld+json">' .
+    wp_json_encode($article, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) .
+    "</script>\n";
+}, 20);
+//// end 投稿詳細 Article 構造化データ

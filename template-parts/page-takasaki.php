@@ -316,117 +316,18 @@
       </p>
 
       <dl class="space-y-4">
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            高崎市でおすすめの美容室はどこですか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            高崎市内に美容室3店舗・ネイルサロン・アイラッシュサロンを展開するIfh（イフ）グループがおすすめです。丁寧なカウンセリング・高い技術力・全店舗駐車場完備・ネット予約対応で、多くの地域の方にご利用いただいています。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            高崎市で縮毛矯正・髪質改善が得意な美容室はありますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            はい。Ifhグループでは縮毛矯正・髪質改善に力を入れており、クセ毛・うねり・広がりにお悩みの方から多くのご支持をいただいています。ダメージを最小限に抑えながら、自然なまとまりある仕上がりを実現します。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            高崎市でヘアカラー・白髪染めが上手な美容室はどこですか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            Ifhグループではインナーカラー・グラデーションカラー・白髪染め・グレイカラーまで幅広く対応しています。高崎市でカラーが得意な美容室をお探しの方に、肌色・ライフスタイルに合わせたカラープランをご提案します。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            ネット予約はできますか？当日予約は可能ですか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            はい、ホットペッパービューティーからのネット予約に対応しており、24時間いつでもご予約いただけます。当日のご予約はお電話にてご確認ください。お急ぎの場合は各店舗へ直接お電話いただくとスムーズです。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            駐車場はありますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            はい、全店舗に駐車場を完備しています。Ifh本店は40台、Ifh飯塚は16台、GumiGumi by Ifhは店舗前に駐車スペースがあります。高崎市の美容室をお車でお探しの方も安心してご来店いただけます。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            定休日と営業時間を教えてください。
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            Ifh本店・Ifh飯塚は平日10:00〜19:00・土日9:00〜19:00営業、第2月曜日が定休日です（カット受付18:00まで、パーマ・カラー受付17:00まで）。GumiGumi by Ifhは9:00〜18:00営業、毎週月曜・第1・第3日曜が定休日です。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            ネイルやアイラッシュも一緒に受けられますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            はい。Ifhグループでは「Angelique Nail（ネイルサロン）」と「Angelique Eye（アイラッシュサロン）」も高崎市内2店舗で展開しています。ヘア・ネイル・アイをまとめてご予約いただくことが可能です。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            高崎市のどのエリアから通えますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            棟高・飯塚エリアを中心に、問屋町・倉賀野・北高崎・井野・箕郷・群馬町・吉井・新町方面はもちろん、藤岡市・渋川市・安中市・吉岡町・榛東村・玉村町など周辺市町村からも多くのお客様にご来店いただいています。全店舗駐車場完備です。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            初めてでも利用できますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            もちろんです。高崎市のIfhは初めてのお客様を大歓迎しています。ご来店後に丁寧なカウンセリングを行い、ご希望のスタイルや髪のお悩みをヒアリングした上で施術を進めますので、お気軽にご来店ください。
-          </dd>
-        </div>
-
-        <div class="bg-[#f8f7f5]">
-          <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
-            子連れでも利用できますか？
-          </dt>
-          <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
-            <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
-            詳細はご来店予定の店舗へ直接お問い合わせください。ご予約の際に事前にご相談いただくとスムーズにご対応できます。お気軽にお電話ください。
-          </dd>
-        </div>
-
+        <?php foreach (ifh_takasaki_faqs() as $faq) : ?>
+          <div class="bg-[#f8f7f5]" data-faq-item>
+            <dt class="p-24 font-bold text-14 pc:text-15 flex items-start gap-16">
+              <span class="shrink-0 font-josefin text-20 text-[#c9a96e] leading-tight">Q</span>
+              <?php echo esc_html($faq['q']); ?>
+            </dt>
+            <dd class="px-24 pb-24 text-13 leading-loose text-gray-600 flex items-start gap-16">
+              <span class="shrink-0 font-josefin text-20 font-bold leading-tight">A</span>
+              <?php echo esc_html($faq['a']); ?>
+            </dd>
+          </div>
+        <?php endforeach; ?>
       </dl>
     </div>
   </section>

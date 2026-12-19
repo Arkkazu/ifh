@@ -13,7 +13,7 @@
 
            <div class="content_section">
              <div class="single_date-cat">
-               <p class="single_date"><?php echo get_the_date('Y.m.d'); ?></p>
+               <p class="single_date"><time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('Y.m.d')); ?></time></p>
                <!--<p class="single_cat">Hair</p>-->
              </div>
              <h1 class="single_ttl"><?php echo get_the_title(); ?></h1>

@@ -8,6 +8,7 @@ defined('ABSPATH') || exit;
 $zetton_assets = get_theme_file_uri('media/images/zetton-lp/');
 $zetton_booking = 'https://beauty.hotpepper.jp/slnH000813497/?cstt=1';
 $zetton_instagram = 'https://www.instagram.com/zetton.takasaki';
+$zetton_description = '群馬県高崎市宮元町のメンズトータルビューティーサロンZettoN。ヘア、美眉スタイリング、フェイスパックをマンツーマンで。料金・アクセス・ご予約はこちら。';
 
 add_action('wp_enqueue_scripts', static function () {
   // The supplied LP has its own layout and no site navigation or carousel.
@@ -28,7 +29,15 @@ add_action('wp_enqueue_scripts', static function () {
 <head class="zetton-lp-document__head">
   <meta class="zetton-lp-document__charset" charset="<?php bloginfo('charset'); ?>">
   <meta class="zetton-lp-document__viewport" name="viewport" content="width=device-width, initial-scale=1">
-  <meta class="zetton-lp-document__description" name="description" content="群馬県高崎市宮元町のメンズトータルビューティーサロンZettoN。ヘア、美眉スタイリング、フェイスパックをマンツーマンで。料金・アクセス・ご予約はこちら。">
+  <meta class="zetton-lp-document__description" name="description" content="<?php echo esc_attr($zetton_description); ?>">
+  <meta class="zetton-lp-document__og" property="og:title" content="<?php echo esc_attr(wp_get_document_title()); ?>">
+  <meta class="zetton-lp-document__og" property="og:type" content="website">
+  <meta class="zetton-lp-document__og" property="og:url" content="<?php echo esc_url(get_permalink()); ?>">
+  <meta class="zetton-lp-document__og" property="og:image" content="<?php echo esc_url($zetton_assets . 'zetton_01-1@2x.webp'); ?>">
+  <meta class="zetton-lp-document__og" property="og:description" content="<?php echo esc_attr($zetton_description); ?>">
+  <meta class="zetton-lp-document__og" property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
+  <meta class="zetton-lp-document__og" property="og:locale" content="ja_JP">
+  <meta class="zetton-lp-document__twitter" name="twitter:card" content="summary_large_image">
   <?php if (!current_theme_supports('title-tag')) : ?>
     <title class="zetton-lp-document__title"><?php echo esc_html(wp_get_document_title()); ?></title>
   <?php endif; ?>

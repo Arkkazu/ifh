@@ -74,13 +74,13 @@
     $desc  = $desc_404  ? $desc_404  : $common_desc;
   } elseif (is_page('thanks')) {
     $title = $meta_title ? $meta_title : ('お問い合わせ完了 | ' . get_bloginfo('name'));
-    $desc  = $meta_desc  ? $meta_desc  : 'プロジェクト名に関するお問合せ完了ページです。';
+    $desc  = $meta_desc  ? $meta_desc  : get_bloginfo('name') . 'へのお問合せ完了ページです。';
   } elseif (is_tax('newscat')) {
     $my_term   = get_term_by('slug', get_query_var('term'), get_query_var('taxonomy'));
     $term_name = $my_term ? $my_term->name : '';
 
     $title = $meta_title ? $meta_title : ($term_name . ' | ' . get_bloginfo('name'));
-    $desc  = $meta_desc  ? $meta_desc  : ('プロジェクト名に関するお知らせ「カテゴリー : ' . $term_name . '」の一覧ページです。');
+    $desc  = $meta_desc  ? $meta_desc  : (get_bloginfo('name') . 'のお知らせ「カテゴリー : ' . $term_name . '」の一覧ページです。');
   } elseif (is_post_type_archive('youtube')) {
     $title = 'YouTube | ' . get_bloginfo('name');
     $desc  = 'Ifhの公式YouTubeチャンネルにアップしている動画一覧です。是非、「いいね」を押してください。';
@@ -89,19 +89,19 @@
     $desc  = '各店舗ごとのスタッフ一覧です。スタッフ詳細情報も掲載中です。';
   } elseif (is_post_type_archive('news')) {
     $title = 'お知らせ | ' . get_bloginfo('name');
-    $desc  = 'プロジェクト名に関するお知らせの一覧ページです。';
+    $desc  = get_bloginfo('name') . 'のお知らせの一覧ページです。';
 
     if (is_date()) {
       $meta_date = get_the_date('Y');
       $title     = $meta_title ? $meta_title : ('お知らせ | ' . get_bloginfo('name'));
-      $desc      = $meta_desc  ? $meta_desc  : ('プロジェクト名に関するお知らせ「年別アーカイブ : ' . $meta_date . '年」の一覧ページです。');
+      $desc      = $meta_desc  ? $meta_desc  : (get_bloginfo('name') . 'のお知らせ「年別アーカイブ : ' . $meta_date . '年」の一覧ページです。');
     }
   } elseif (is_singular('news')) {
     $title = $meta_title ? $meta_title : (get_the_title() . ' | ' . get_bloginfo('name'));
-    $desc  = $meta_desc  ? $meta_desc  : ('プロジェクト名に関するお知らせ「' . get_the_title() . '」の詳細ページです。');
+    $desc  = $meta_desc  ? $meta_desc  : (get_bloginfo('name') . 'のお知らせ「' . get_the_title() . '」の詳細ページです。');
   } elseif (is_post_type_archive('collection')) {
     $title = 'Collection | ' . get_bloginfo('name');
-    $desc  = $meta_desc ? $meta_desc : ('プロジェクト名に関するお知らせ「' . get_the_title() . '」の詳細ページです。');
+    $desc  = $meta_desc ? $meta_desc : (get_bloginfo('name') . 'のヘアスタイルコレクションの一覧ページです。');
   } elseif (is_post_type_archive('nail_light')) {
     $title = 'ライトコース ネイルギャラリー | ' . get_bloginfo('name');
     $desc  = $meta_desc ? $meta_desc : 'ライトコース ネイルギャラリーの一覧ページです。';
@@ -168,8 +168,16 @@
         endif;
       }
 
+      // 個別の説明が無い詳細ページは、本文の冒頭からページごとの説明を作る。
+      $single_summary = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes($single_txt))));
+      if (mb_strlen($single_summary) > 120) {
+        $single_summary = mb_substr($single_summary, 0, 120) . '…';
+      }
+
       if ($meta_desc) {
         $desc = $meta_desc;
+      } elseif ($single_summary !== '') {
+        $desc = $single_summary;
       } elseif ($common_desc) {
         $desc = $common_desc;
       } else {
