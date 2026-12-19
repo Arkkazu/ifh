@@ -38,6 +38,7 @@ add_action('wp_enqueue_scripts', static function () {
   <meta class="zetton-lp-document__og" property="og:type" content="website">
   <meta class="zetton-lp-document__og" property="og:url" content="<?php echo esc_url(get_permalink()); ?>">
   <meta class="zetton-lp-document__og" property="og:image" content="<?php echo esc_url($zetton_assets . 'zetton_01-1@2x.webp'); ?>">
+  <meta class="zetton-lp-document__og" property="og:image:alt" content="高崎市宮元町にあるZettoNの店舗外観">
   <meta class="zetton-lp-document__og" property="og:description" content="<?php echo esc_attr($zetton_description); ?>">
   <meta class="zetton-lp-document__og" property="og:site_name" content="<?php echo esc_attr($zetton_site_name); ?>">
   <meta class="zetton-lp-document__og" property="og:locale" content="ja_JP">

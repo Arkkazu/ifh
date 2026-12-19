@@ -109,8 +109,8 @@
     $title = 'スタンダードコース ネイルギャラリー | ' . get_bloginfo('name');
     $desc  = $meta_desc ? $meta_desc : 'スタンダードコース ネイルギャラリーの一覧ページです。';
   } elseif (is_page('takasaki')) {
-    $title = $meta_title ? $meta_title : '高崎市の美容室｜Ifh（イフ）グループ【市内3店舗・駐車場完備】';
-    $desc  = $meta_desc  ? $meta_desc  : '高崎市の美容室「Ifh（イフ）」グループ。市内3店舗展開の地域密着型美容室。縮毛矯正・髪質改善・ヘアカラー・白髪染めなど豊富なメニュー対応。全店舗駐車場完備・ネット予約可能。高崎市で美容室をお探しならIfhへ。';
+    $title = $meta_title ? $meta_title : '高崎市の美容室｜Ifh（イフ）グループ【駐車場完備・ネット予約可】';
+    $desc  = $meta_desc  ? $meta_desc  : '高崎市の美容室「Ifh（イフ）」グループ。地域密着型の美容室で、縮毛矯正・髪質改善・ヘアカラー・白髪染めなど豊富なメニューに対応。Ifh本店・Ifh飯塚・GumiGumi by Ifhは駐車場完備・ネット予約可能。高崎市で美容室をお探しならIfhへ。';
   } else {
     $title = $meta_title ? $meta_title : (get_the_title() . ' | ' . get_bloginfo('name'));
 
@@ -169,7 +169,8 @@
       }
 
       // 個別の説明が無い詳細ページは、本文の冒頭からページごとの説明を作る。
-      $single_summary = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes($single_txt))));
+      // 本文を画面に表示する投稿タイプ（通常投稿・スタッフ）だけが対象。パスワード保護中は本文を使わない。
+      $single_summary = (!is_singular(['post', 'staff']) || post_password_required()) ? '' : trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(strip_shortcodes($single_txt))));
       if (mb_strlen($single_summary) > 120) {
         $single_summary = mb_substr($single_summary, 0, 120) . '…';
       }

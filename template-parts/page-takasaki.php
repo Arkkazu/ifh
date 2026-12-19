@@ -22,9 +22,9 @@
         <span style="color:#c9a96e;">Ifh<span class="text-13 pc:text-22">（イフ）</span>グループ</span>
       </h1>
       <p id="js-page-summary" class="mt-20 pc:mt-28 text-14 pc:text-16 leading-loose text-gray-300 max-w-640 mx-auto">
-        高崎市内に美容室3店舗・ネイルサロン・アイラッシュサロンを展開する地域密着型グループ。<br class="hidden pc:block">
+        高崎市内に美容室・ネイルサロン・アイラッシュサロンを展開する地域密着型グループ。<br class="hidden pc:block">
         縮毛矯正・髪質改善・ヘアカラー・白髪染め・パーマ・カットまで幅広く対応。<br class="hidden pc:block">
-        全店舗駐車場完備・ネット予約可能です。
+        ご紹介する3店舗は駐車場完備・ネット予約可能です。
       </p>
       <div class="mt-40 flex flex-col pc:flex-row justify-center items-center gap-16">
         <a href="#salon-list" class="block w-full pc:w-auto min-w-[200px] py-16 px-40 bg-[#c9a96e] text-black font-bold text-15 text-center transition-opacity duration-300 hover:opacity-80">
@@ -44,7 +44,7 @@
         <div class="text-center py-20 px-16">
           <dt class="text-11 pc:text-12 tracking-widest text-gray-400 mb-4">SHOPS IN TAKASAKI</dt>
           <dd class="text-32 pc:text-40 font-josefin font-light text-[#c9a96e] leading-none">3<span class="text-16 ml-4 font-normal text-gray-600">店舗</span></dd>
-          <dd class="mt-4 text-11 text-gray-500">高崎市内の美容室数</dd>
+          <dd class="mt-4 text-11 text-gray-500">駐車場完備の美容室</dd>
         </div>
         <div class="text-center py-20 px-16">
           <dt class="text-11 pc:text-12 tracking-widest text-gray-400 mb-4">MAX PARKING</dt>
@@ -82,9 +82,9 @@
         </div>
         <div class="p-32 bg-[#f8f7f5]">
           <p class="font-josefin text-40 font-light text-[#c9a96e] leading-none mb-16">02</p>
-          <h3 class="text-16 pc:text-17 font-bold mb-12">高崎市内3店舗で通いやすい</h3>
+          <h3 class="text-16 pc:text-17 font-bold mb-12">駐車場完備の3店舗で通いやすい</h3>
           <p class="text-13 leading-loose text-gray-600">
-            「Ifh本店」「Ifh飯塚」「GumiGumi by Ifh」の3店舗を高崎市内に展開。全店舗に駐車場を完備しており、お車でのご来店も安心です。ネット予約にも対応しているので、ご都合の良い時間・店舗をお選びいただけます。
+            「Ifh本店」「Ifh飯塚」「GumiGumi by Ifh」の3店舗は、いずれも駐車場を完備しており、お車でのご来店も安心です。ネット予約にも対応しているので、ご都合の良い時間・店舗をお選びいただけます。
           </p>
         </div>
         <div class="p-32 bg-[#f8f7f5]">
@@ -217,7 +217,7 @@
         高崎市の美容室 店舗一覧
       </h2>
       <p class="text-13 text-center text-gray-500 mb-48 pc:mb-60">
-        高崎市内3店舗展開 ／ 全店舗 駐車場完備 ／ ネット予約対応
+        下記3店舗 ／ 全店舗 駐車場完備 ／ ネット予約対応
       </p>
       <?php get_template_part('inc', 'hairsalon_list_takasaki'); ?>
     </div>
@@ -255,7 +255,7 @@
       </h2>
       <p class="text-13 text-center text-gray-600 mb-32">
         高崎市の美容室Ifhグループは、高崎市内はもちろん周辺市町村からも多くのお客様にご来店いただいています。<br class="hidden pc:block">
-        全店舗に広い駐車場を完備しており、お車でのご来店も大変便利です。
+        ご紹介した3店舗は駐車場を完備しており、お車でのご来店も大変便利です。
       </p>
       <div class="bg-white p-28 pc:p-40">
         <h3 class="text-15 font-bold mb-16">主な対応エリア（高崎市内）</h3>
